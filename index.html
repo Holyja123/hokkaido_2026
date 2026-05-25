@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#c9826a">
+<title>北海道 10 日遊・2026年 6 月</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PingFang TC", "Hiragino Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: #fdf6ef;
+    color: #4a3a32;
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 0 80px; }
+
+  /* Cover */
+  .cover {
+    position: relative;
+    padding: 56px 24px 40px;
+    background: linear-gradient(135deg, #f5c5a8 0%, #e89579 50%, #c9826a 100%);
+    color: #fff;
+    text-align: center;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    box-shadow: 0 6px 20px rgba(201, 130, 106, 0.25);
+  }
+  .cover .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(6px);
+  }
+  .cover h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .cover .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+    margin-bottom: 16px;
+  }
+  .cover .dates {
+    font-size: 14px;
+    background: rgba(255,255,255,0.18);
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+
+  /* Important info section */
+  .info-box {
+    margin: 24px 16px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(74, 58, 50, 0.08);
+  }
+  .info-box h2 {
+    font-size: 18px;
+    color: #c9826a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-box h2::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    background: #c9826a;
+    border-radius: 2px;
+  }
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #f0e4d8;
+    font-size: 15px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .label {
+    color: #a88673;
+    flex-shrink: 0;
+    min-width: 64px;
+    font-size: 14px;
+  }
+  .info-row .value {
+    color: #4a3a32;
+    word-break: break-all;
+  }
+  .info-row .value strong { color: #c9826a; }
+
+  /* Day Navigation */
+  .day-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 246, 239, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0e4d8;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-nav::-webkit-scrollbar { display: none; }
+  .day-nav a {
+    display: inline-block;
+    padding: 8px 14px;
+    margin-right: 8px;
+    background: #fff;
+    color: #c9826a;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #f0d5c4;
+    transition: all 0.2s;
+  }
+  .day-nav a:active {
+    background: #c9826a;
+    color: #fff;
+  }
+
+  /* Day section */
+  .day {
+    margin: 24px 16px;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(74, 58, 50, 0.08);
+  }
+  .day-header {
+    background: linear-gradient(135deg, #f5c5a8 0%, #e89579 100%);
+    color: #fff;
+    padding: 20px 22px;
+    position: relative;
+  }
+  .day-header .day-num {
+    font-size: 13px;
+    letter-spacing: 3px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  .day-header .day-date {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .day-header .day-summary {
+    font-size: 14px;
+    opacity: 0.95;
+    line-height: 1.5;
+  }
+
+  .hotel-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 20px 0;
+    padding: 12px 14px;
+    background: #fbf2eb;
+    border-radius: 14px;
+    border-left: 4px solid #c9826a;
+    font-size: 14px;
+  }
+  .hotel-tag .ico {
+    font-size: 20px;
+  }
+  .hotel-tag .text {
+    color: #6b5249;
+    flex: 1;
+    line-height: 1.4;
+  }
+  .hotel-tag .text strong { color: #4a3a32; display: block; font-size: 15px; margin-bottom: 2px; }
+
+  /* Timeline */
+  .timeline {
+    padding: 20px;
+  }
+  .tl-item {
+    position: relative;
+    padding-left: 28px;
+    padding-bottom: 20px;
+    border-left: 2px dashed #f0d5c4;
+    margin-left: 8px;
+  }
+  .tl-item:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #c9826a;
+    box-shadow: 0 0 0 3px #fbf2eb;
+  }
+  .tl-item.travel::before {
+    background: #c9826a;
+    border-color: #c9826a;
+  }
+  .tl-time {
+    font-size: 14px;
+    color: #c9826a;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-size: 17px;
+    color: #4a3a32;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .tl-desc {
+    font-size: 14px;
+    color: #806a5e;
+    margin-bottom: 10px;
+  }
+
+  /* Attraction card */
+  .attr-card {
+    margin-top: 10px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fbf2eb;
+  }
+  .attr-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background: #f0d5c4;
+  }
+  .attr-card .attr-body {
+    padding: 12px 14px;
+  }
+  .attr-card .attr-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4a3a32;
+    margin-bottom: 4px;
+  }
+  .attr-card .attr-note {
+    font-size: 13px;
+    color: #806a5e;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: #fff;
+    color: #c9826a;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #f0d5c4;
+  }
+  .map-btn:active { background: #c9826a; color: #fff; }
+
+  /* Transit line */
+  .transit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #faf0e8;
+    border-radius: 12px;
+    margin: 10px 0;
+    font-size: 14px;
+    color: #806a5e;
+  }
+  .transit .arrow {
+    color: #c9826a;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #a88673;
+    font-size: 13px;
+  }
+  footer .heart {
+    color: #e89579;
+    font-size: 18px;
+  }
+
+  @media (max-width: 380px) {
+    body { font-size: 16px; }
+    .cover h1 { font-size: 26px; }
+    .day-header .day-date { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="badge">HOKKAIDO・北海道</div>
+    <h1>北海道 10 日遊</h1>
+    <div class="subtitle">札幌 ・ 函館 ・ 洞爺 ・ 登別 ・ 旭川 ・ 小樽</div>
+    <div class="dates">2026 / 06 / 19 (五) — 06 / 28 (日)</div>
+  </div>
+
+  <!-- Important Info -->
+  <div class="info-box">
+    <h2>重要資訊</h2>
+    <div class="info-row">
+      <span class="label">去程航班</span>
+      <span class="value"><strong>JX850</strong>　06/19 (五)　10:05 起飛<br>15:10 抵達 新千歲機場</span>
+    </div>
+    <div class="info-row">
+      <span class="label">回程航班</span>
+      <span class="value"><strong>JX851</strong>　06/28 (日)　16:25 起飛<br>19:35 抵達 桃園機場</span>
+    </div>
+    <div class="info-row">
+      <span class="label">札幌住宿</span>
+      <span class="value"><strong>三井 Garden Hotel 札幌West</strong><br><span style="color:#a88673;font-size:13px;">Day 1, 6, 7, 8, 9</span></span>
+    </div>
+    <div class="info-row">
+      <span class="label">函館住宿</span>
+      <span class="value"><strong>Comfort Hotel 函館</strong><br><span style="color:#a88673;font-size:13px;">Day 2, 3</span></span>
+    </div>
+    <div class="info-row">
+      <span class="label">洞爺住宿</span>
+      <span class="value"><strong>湖景 TOYA 乃之風渡假酒店</strong><br><span style="color:#a88673;font-size:13px;">Day 4, 5</span></span>
+    </div>
+  </div>
+
+  <!-- Day Navigation -->
+  <div class="day-nav">
+    <a href="#day1">Day 1</a>
+    <a href="#day2">Day 2</a>
+    <a href="#day3">Day 3</a>
+    <a href="#day4">Day 4</a>
+    <a href="#day5">Day 5</a>
+    <a href="#day6">Day 6</a>
+    <a href="#day7">Day 7</a>
+    <a href="#day8">Day 8</a>
+    <a href="#day9">Day 9</a>
+    <a href="#day10">Day 10</a>
+  </div>
+
+  <!-- DAY 1 -->
+  <section class="day" id="day1">
+    <div class="day-header">
+      <div class="day-num">DAY 1</div>
+      <div class="day-date">6 月 19 日・週五</div>
+      <div class="day-summary">出發！台灣 → 札幌 → 看火腿球賽</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>三井 Garden Hotel 札幌 West</strong>三井ガーデンホテル札幌ウエスト</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item travel">
+        <div class="tl-time">10:05</div>
+        <div class="tl-title">星宇航空 JX850 起飛</div>
+        <div class="tl-desc">桃園 → 新千歲</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">15:10</div>
+        <div class="tl-title">抵達新千歲機場</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/New_Chitose_Airport.jpg" alt="新千歲機場" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">新千歲空港</div>
+            <div class="attr-note">北海道的大門，可以先在這邊買 IC 卡、寄行李</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=新千歲機場" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">16:20</div>
+        <div class="tl-title">抵達札幌</div>
+        <div class="tl-desc">先到飯店放行李</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">18:00</div>
+        <div class="tl-title">火腿鬥士隊球賽 🥎</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/ES_CON_FIELD_HOKKAIDO_Coca_Cola_Gate_202507.jpg" alt="ES CON FIELD 北海道" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">ES CON FIELD HOKKAIDO</div>
+            <div class="attr-note">北海道日本火腿鬥士隊主場，超現代的球場可逛可吃</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=ES+CON+FIELD+HOKKAIDO" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="day" id="day2">
+    <div class="day-header">
+      <div class="day-num">DAY 2</div>
+      <div class="day-date">6 月 20 日・週六</div>
+      <div class="day-summary">札幌 → 函館，夜遊百萬夜景</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>Comfort Hotel 函館</strong>コンフォートホテル函館</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item travel">
+        <div class="tl-time">10:56</div>
+        <div class="tl-title">札幌 出發 → 函館</div>
+        <div class="tl-desc">搭乘 JR 北斗號</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">14:40</div>
+        <div class="tl-title">抵達函館</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">下午</div>
+        <div class="tl-title">金森紅磚倉庫</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Kanemori_Red_Brick_Warehouse_Hakodate_Hokkaido_pref_Japan04n.jpg" alt="金森紅磚倉庫" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">金森赤レンガ倉庫</div>
+            <div class="attr-note">百年紅磚倉庫改建的購物美食區，靠海邊很美</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=金森紅磚倉庫" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">傍晚</div>
+        <div class="tl-title">函館山纜車</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Wide_view_of_Mount_Hakodate_from_Mashu-Maru.jpg" alt="函館山" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">函館山 ・ 百萬夜景</div>
+            <div class="attr-note">日本三大夜景之一，建議日落前 30 分上山，黃昏到夜景都看到</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=函館山" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 3 -->
+  <section class="day" id="day3">
+    <div class="day-header">
+      <div class="day-num">DAY 3</div>
+      <div class="day-date">6 月 21 日・週日</div>
+      <div class="day-summary">函館一日遊・朝市與五稜郭</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>Comfort Hotel 函館</strong>連住第二晚</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">早上</div>
+        <div class="tl-title">函館朝市</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Hakodate_Asaichi_Hokkaido_Japan04s3.jpg" alt="函館朝市" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">函館朝市</div>
+            <div class="attr-note">海鮮丼當早餐！可以吃到超大干貝、海膽、鮭魚卵</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=函館朝市" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">上午</div>
+        <div class="tl-title">湯倉神社</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Yukura_Shrine_in_May_2024.jpg" alt="湯倉神社" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">湯倉神社</div>
+            <div class="attr-note">湯之川溫泉守護神，可愛的烏賊御守很有名</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=湯倉神社" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">下午</div>
+        <div class="tl-title">五稜郭公園・五稜郭塔</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Hakodate_Goryokaku_Panorama_1.JPG" alt="五稜郭" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">五稜郭公園 / 五稜郭塔</div>
+            <div class="attr-note">日本第一座西式星形要塞，登塔可看完整星形俯瞰</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=五稜郭公園" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 4 -->
+  <section class="day" id="day4">
+    <div class="day-header">
+      <div class="day-num">DAY 4</div>
+      <div class="day-date">6 月 22 日・週一</div>
+      <div class="day-summary">函館 → 洞爺・湖畔煙火大會</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>湖景 TOYA 乃之風渡假酒店</strong>有溫泉，可以在房間看湖</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item travel">
+        <div class="tl-time">12:14</div>
+        <div class="tl-title">函館 出發</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">14:09</div>
+        <div class="tl-title">抵達洞爺</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg" alt="洞爺湖" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">洞爺湖</div>
+            <div class="attr-note">日本最北的不凍湖，湖光山色加溫泉村</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=洞爺湖" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">20:45</div>
+        <div class="tl-title">洞爺湖長期煙火大會 🎆</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/130922_Toyako_Onsen_Toyako_Hokkaido_Japan01s3.jpg" alt="洞爺湖溫泉" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">湖畔煙火大會</div>
+            <div class="attr-note">每年 4 月底到 10 月底，每晚 20:45 開始 20 分鐘煙火，在飯店湖邊就能看到</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=洞爺湖溫泉" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 5 -->
+  <section class="day" id="day5">
+    <div class="day-header">
+      <div class="day-num">DAY 5</div>
+      <div class="day-date">6 月 23 日・週二</div>
+      <div class="day-summary">洞爺一日遊・搭船登山看展望</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>湖景 TOYA 乃之風渡假酒店</strong>連住第二晚</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">上午</div>
+        <div class="tl-title">洞爺湖環湖船</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg" alt="洞爺湖環湖船" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">遊覽船 ・ 中島</div>
+            <div class="attr-note">城堡造型的遊覽船，可上中島散步看鹿</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=洞爺湖汽船" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">下午</div>
+        <div class="tl-title">有珠山纜車</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/%E6%9C%89%E7%8F%A0%E5%B1%B1.jpg" alt="有珠山" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">有珠山口纜車</div>
+            <div class="attr-note">活火山！上山可看洞爺湖、昭和新山與火山口全景</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=有珠山纜車" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">傍晚</div>
+        <div class="tl-title">SILO 展望台</div>
+        <div class="attr-body" style="background:#fbf2eb;border-radius:14px;padding:14px;">
+          <div class="attr-name">サイロ展望台</div>
+          <div class="attr-note">洞爺湖最棒的高處展望台，可以俯瞰整個湖跟中島</div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=サイロ展望台" target="_blank">🗺 地圖</a>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">20:45</div>
+        <div class="tl-title">再看一次煙火 🎆</div>
+        <div class="tl-desc">飯店湖邊就能輕鬆觀賞</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 6 -->
+  <section class="day" id="day6">
+    <div class="day-header">
+      <div class="day-num">DAY 6</div>
+      <div class="day-date">6 月 24 日・週三</div>
+      <div class="day-summary">洞爺 → 登別 → 札幌</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>三井 Garden Hotel 札幌 West</strong>回到札幌的家</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item travel">
+        <div class="tl-time">11:58</div>
+        <div class="tl-title">洞爺 出發</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">12:41</div>
+        <div class="tl-title">抵達登別</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">下午</div>
+        <div class="tl-title">登別地獄谷</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Noboribetsu_hot_spring_jigokudani.JPG" alt="登別地獄谷" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">地獄谷</div>
+            <div class="attr-note">煙霧繚繞的火山谷地，木棧道好走，超震撼</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=登別地獄谷" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">下午</div>
+        <div class="tl-title">登別熊牧場 🐻</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/%E3%81%AE%E3%81%BC%E3%82%8A%E3%81%B9%E3%81%A4%E3%82%AF%E3%83%9E%E7%89%A7%E5%A0%B41.jpg" alt="登別熊牧場" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">のぼりべつクマ牧場</div>
+            <div class="attr-note">搭纜車上山看熊，蝦夷棕熊會作揖討食</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=登別熊牧場" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">19:18</div>
+        <div class="tl-title">登別 出發</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">20:36</div>
+        <div class="tl-title">抵達札幌</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 7 -->
+  <section class="day" id="day7">
+    <div class="day-header">
+      <div class="day-num">DAY 7</div>
+      <div class="day-date">6 月 25 日・週四</div>
+      <div class="day-summary">札幌 → 旭川・動物園與庭園</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>三井 Garden Hotel 札幌 West</strong>當日來回旭川</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item travel">
+        <div class="tl-time">10:00</div>
+        <div class="tl-title">札幌 出發</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">11:25</div>
+        <div class="tl-title">抵達旭川</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">中午</div>
+        <div class="tl-title">旭山動物園</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Asahiyama_zoo.jpg" alt="旭山動物園" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">旭川市旭山動物園</div>
+            <div class="attr-note">日本最北動物園，企鵝、北極熊、海豹超近距離看</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=旭山動物園" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">下午</div>
+        <div class="tl-title">上野農場</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/%E4%B8%8A%E9%87%8E%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%EF%BC%88UENO_FARM%EF%BC%89_-_panoramio_%281%29.jpg" alt="上野農場" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">上野ファーム</div>
+            <div class="attr-note">北海道風的英式花園，六月正值花季</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=上野ファーム" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">18:00</div>
+        <div class="tl-title">旭川 出發</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">19:25</div>
+        <div class="tl-title">抵達札幌</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">晚上</div>
+        <div class="tl-title">藻岩山纜車 ✨ <span style="font-size:13px;color:#a88673;font-weight:400;">（有體力再去）</span></div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/MoiwaYama2005-1-9.jpg" alt="藻岩山" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">藻岩山</div>
+            <div class="attr-note">札幌市區夜景第一名，新日本三大夜景之一</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=藻岩山" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 8 -->
+  <section class="day" id="day8">
+    <div class="day-header">
+      <div class="day-num">DAY 8</div>
+      <div class="day-date">6 月 26 日・週五</div>
+      <div class="day-summary">小樽一日遊・運河與玻璃</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>三井 Garden Hotel 札幌 West</strong>當日來回小樽</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item travel">
+        <div class="tl-time">10:00</div>
+        <div class="tl-title">札幌 出發</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">10:41</div>
+        <div class="tl-title">抵達小樽</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">全天</div>
+        <div class="tl-title">小樽一日遊</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Otaru_Montage.jpg" alt="小樽" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">小樽</div>
+            <div class="attr-note">小樽運河、堺町通商店街、北菓樓、LeTAO 起司蛋糕、玻璃工房、音樂盒堂</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=小樽運河" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 9 -->
+  <section class="day" id="day9">
+    <div class="day-header">
+      <div class="day-num">DAY 9</div>
+      <div class="day-date">6 月 27 日・週六</div>
+      <div class="day-summary">札幌市區・市場與神社</div>
+    </div>
+    <div class="hotel-tag">
+      <span class="ico">🏨</span>
+      <div class="text"><strong>三井 Garden Hotel 札幌 West</strong>最後一晚</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">早上</div>
+        <div class="tl-title">中央批發市場・場外市場</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/SapporoCity_Skylines2020.jpg" alt="札幌" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">場外市場</div>
+            <div class="attr-note">海鮮丼早餐、新鮮帝王蟹、海膽</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=札幌場外市場" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">上午</div>
+        <div class="tl-title">二條市場</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Nijo_fish_Market_2014.jpg" alt="二條市場" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">二条市場</div>
+            <div class="attr-note">札幌市中心的廚房，可以再吃一輪</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=二條市場" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">下午</div>
+        <div class="tl-title">札幌諏訪神社</div>
+        <div class="attr-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Suwa_Shrine_of_Sapporo.JPG" alt="札幌諏訪神社" loading="lazy">
+          <div class="attr-body">
+            <div class="attr-name">札幌諏訪神社</div>
+            <div class="attr-note">充滿綠意的小神社，可以求籤、買御守做紀念</div>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=札幌諏訪神社" target="_blank">🗺 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 10 -->
+  <section class="day" id="day10">
+    <div class="day-header">
+      <div class="day-num">DAY 10</div>
+      <div class="day-date">6 月 28 日・週日</div>
+      <div class="day-summary">回家！札幌 → 桃園</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item travel">
+        <div class="tl-time">11:00</div>
+        <div class="tl-title">退房</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">12:30</div>
+        <div class="tl-title">抵達新千歲機場</div>
+        <div class="tl-desc">辦理登機、最後血拼</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">16:25</div>
+        <div class="tl-title">星宇航空 JX851 起飛</div>
+      </div>
+      <div class="tl-item travel">
+        <div class="tl-time">19:35</div>
+        <div class="tl-title">抵達桃園機場 🏠</div>
+        <div class="tl-desc">回到台灣 ❤</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>祝媽媽旅途愉快 <span class="heart">♥</span></p>
+    <p style="margin-top:6px;font-size:12px;">點地點旁的「🗺 地圖」會打開 Google Map</p>
+  </footer>
+
+</div>
+</body>
+</html>
